@@ -1,0 +1,445 @@
+/* =========================================
+   STYLE.CSS — Event Horizon
+   CS 224 Web Technologies, UET Peshawar
+   ========================================= */
+
+/* --- CSS VARIABLES --- */
+:root {
+  --bg: #0d0f14;
+  --surface: #161921;
+  --surface2: #1e2330;
+  --border: #2a2f3d;
+  --accent: #e8b84b;
+  --accent2: #4be8b0;
+  --danger: #e84b4b;
+  --text: #e8eaf0;
+  --text-muted: #8b90a0;
+  --upcoming: #1a2535;
+  --upcoming-border: #4be8b0;
+  --past: #1c1c1c;
+  --past-border: #3a3a3a;
+  --radius: 14px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+/* --- RESET & BASE --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-image: 
+    radial-gradient(ellipse at 20% 0%, rgba(232,184,75,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(75,232,176,0.05) 0%, transparent 50%);
+}
+
+/* --- HEADER --- */
+header {
+  background: linear-gradient(135deg, #111420 0%, #0d0f14 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 36px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent));
+}
+
+.header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.logo-icon {
+  font-size: 2.2rem;
+  color: var(--accent);
+  line-height: 1;
+}
+
+header h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  letter-spacing: 0.08em;
+  color: var(--text);
+  line-height: 1;
+}
+
+.tagline {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* --- MAIN --- */
+main {
+  flex: 1;
+  max-width: 860px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* --- SECTION TITLES --- */
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.event-count {
+  background: var(--accent);
+  color: #000;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 50px;
+  letter-spacing: 0;
+}
+
+/* --- SEARCH --- */
+.search-section {
+  margin-bottom: -10px;
+}
+
+.search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  font-size: 1.4rem;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+#searchInput {
+  width: 100%;
+  padding: 14px 18px 14px 46px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#searchInput:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(232,184,75,0.12);
+}
+
+#searchInput::placeholder {
+  color: var(--text-muted);
+}
+
+/* --- FORM CARD --- */
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: var(--shadow);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-group label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.form-group input,
+.form-group textarea {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  padding: 11px 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  resize: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--accent2);
+  box-shadow: 0 0 0 3px rgba(75,232,176,0.1);
+}
+
+/* date input color fix */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.7);
+  cursor: pointer;
+}
+
+/* --- ADD BUTTON --- */
+#addEventBtn {
+  background: var(--accent);
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 24px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+  align-self: flex-start;
+}
+
+#addEventBtn:hover {
+  background: #f2c95a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(232,184,75,0.35);
+}
+
+#addEventBtn:active {
+  transform: translateY(0);
+}
+
+/* --- WARNING MESSAGE --- */
+.warning-msg {
+  background: rgba(232,75,75,0.12);
+  border: 1px solid rgba(232,75,75,0.4);
+  border-radius: 8px;
+  color: #f07070;
+  font-size: 0.88rem;
+  padding: 10px 14px;
+}
+
+.hidden { display: none !important; }
+
+/* --- EVENT LIST --- */
+.event-list {
+  display: grid;
+  gap: 16px;
+}
+
+/* --- EVENT CARD --- */
+.event-card {
+  border-radius: var(--radius);
+  border: 1px solid;
+  padding: 22px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  transition: transform 0.18s, box-shadow 0.18s;
+  position: relative;
+  overflow: hidden;
+}
+
+.event-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  border-radius: 4px 0 0 4px;
+}
+
+/* Upcoming event styles */
+.event-card.upcoming {
+  background: var(--upcoming);
+  border-color: var(--upcoming-border);
+}
+
+.event-card.upcoming::before {
+  background: var(--upcoming-border);
+}
+
+/* Past event styles */
+.event-card.past {
+  background: var(--past);
+  border-color: var(--past-border);
+  opacity: 0.75;
+}
+
+.event-card.past::before {
+  background: var(--past-border);
+}
+
+.event-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.35);
+}
+
+.event-info {
+  flex: 1;
+}
+
+.event-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+  color: var(--text);
+}
+
+.event-date {
+  font-size: 0.82rem;
+  color: var(--accent2);
+  margin-bottom: 8px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.event-card.past .event-date {
+  color: var(--text-muted);
+}
+
+.event-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* Past badge */
+.past-badge {
+  font-size: 0.72rem;
+  background: var(--past-border);
+  color: var(--text-muted);
+  padding: 2px 8px;
+  border-radius: 50px;
+  margin-left: 10px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+/* --- DELETE BUTTON --- */
+.delete-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-muted);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.delete-btn:hover {
+  background: rgba(232,75,75,0.15);
+  border-color: var(--danger);
+  color: var(--danger);
+  transform: scale(1.1);
+}
+
+/* --- NO EVENTS --- */
+.no-events {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 48px 20px;
+  font-size: 0.95rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+/* --- FOOTER --- */
+footer {
+  text-align: center;
+  padding: 22px 20px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+/* Tablet */
+@media (max-width: 768px) {
+  main {
+    padding: 28px 16px;
+    gap: 30px;
+  }
+
+  .form-card {
+    padding: 20px;
+  }
+
+  header {
+    padding: 28px 16px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 2.8rem;
+  }
+
+  .event-card {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .delete-btn {
+    align-self: flex-end;
+    width: auto;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+  }
+
+  #addEventBtn {
+    width: 100%;
+    text-align: center;
+  }
+}

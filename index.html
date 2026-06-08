@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Horizon — Event Management</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-area">
+        <span class="logo-icon">◈</span>
+        <h1>Event Horizon</h1>
+      </div>
+      <p class="tagline">Your upcoming world, organized.</p>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- SEARCH BAR -->
+    <section class="search-section">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="searchInput" placeholder="Search events by name or date..." />
+      </div>
+    </section>
+
+    <!-- ADD EVENT FORM -->
+    <section class="form-section">
+      <h2 class="section-title">Add New Event</h2>
+      <div class="form-card">
+        <div class="form-group">
+          <label for="eventName">Event Name</label>
+          <input type="text" id="eventName" placeholder="e.g. Tech Summit 2025" />
+        </div>
+        <div class="form-group">
+          <label for="eventDate">Event Date</label>
+          <input type="date" id="eventDate" />
+        </div>
+        <div class="form-group">
+          <label for="eventDesc">Description</label>
+          <textarea id="eventDesc" rows="3" placeholder="Brief description of the event..."></textarea>
+        </div>
+        <div id="formWarning" class="warning-msg hidden">⚠ Please fill in all fields before adding.</div>
+        <button id="addEventBtn" onclick="addEvent()">+ Add Event</button>
+      </div>
+    </section>
+
+    <!-- EVENTS LIST -->
+    <section class="events-section">
+      <h2 class="section-title">Upcoming Events <span id="eventCount" class="event-count">0</span></h2>
+      <div id="eventList" class="event-list">
+        <!-- Events rendered here by JS -->
+      </div>
+      <div id="noEvents" class="no-events hidden">No events found. Add one above!</div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Muhammad Raza &nbsp;·&nbsp; <span id="footerYear"></span> &nbsp;·&nbsp; CS 224 — Web Technologies</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
